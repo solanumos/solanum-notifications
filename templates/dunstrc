@@ -33,7 +33,7 @@
     min_icon_size = 32
     max_icon_size = 48
     sticky_history = yes
-    history_length = 20
+    history_length = 100
     dmenu = /usr/lib/solanum/pick action
     browser = /usr/bin/xdg-open
     always_run_script = false
