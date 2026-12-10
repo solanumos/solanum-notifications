@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+config="$(/usr/lib/solanum/config notifications dunstrc)"
+exec dunst -conf "$config"
