@@ -7,6 +7,11 @@ for file in "$HOME"/.config/solanum/notifications/*.conf; do
   [[ ! -f $file ]] || files+=("$file")
 done
 if [[ ${1:-} == reload ]]; then
-  exec dunstctl reload "${files[@]}"
+  quiet="$(dunstctl rules --json 2>/dev/null | jq -r '.data[0][] | select(.enabled.data and (.name.data | IN("do-not-disturb", "focus", "sharing", "fullscreen"))) | .name.data')" || quiet=""
+  dunstctl reload "${files[@]}"
+  for rule in $quiet; do
+    dunstctl rule "$rule" enable
+  done
+  exit 0
 fi
 exec dunst -conf "$config"
