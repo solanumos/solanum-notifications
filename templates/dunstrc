@@ -58,8 +58,9 @@
     timeout = 5
 
 [urgency_critical]
-    background = "{{ raise }}"
-    foreground = "{{ fg }}"
+    background = "{{ fg }}"
+    foreground = "{{ bg }}"
     frame_color = "{{ fg }}"
-    highlight = "{{ fg }}"
+    highlight = "{{ bg }}"
     timeout = 0
+    format = "<span font_desc='{{ display }} {{ display-size_pt }}'>╱╱ URGENT</span>\n<b>%s</b>\n%b"
