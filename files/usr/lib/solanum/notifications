@@ -2,4 +2,11 @@
 set -euo pipefail
 
 config="$(/usr/lib/solanum/config notifications dunstrc)"
+files=("$config")
+for file in "$HOME"/.config/solanum/notifications/*.conf; do
+  [[ ! -f $file ]] || files+=("$file")
+done
+if [[ ${1:-} == reload ]]; then
+  exec dunstctl reload "${files[@]}"
+fi
 exec dunst -conf "$config"
