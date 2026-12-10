@@ -64,3 +64,23 @@
     highlight = "{{ bg }}"
     timeout = 0
     format = "<span font_desc='{{ display }} {{ display-size_pt }}'>╱╱ URGENT</span>\n<b>%s</b>\n%b"
+
+[focus]
+    enabled = false
+    skip_display = true
+
+[focus-timer]
+    appname = "^Focus$"
+    skip_display = false
+
+[do-not-disturb]
+    enabled = false
+    skip_display = true
+
+[sharing]
+    enabled = false
+    skip_display = true
+
+[fullscreen]
+    enabled = false
+    fullscreen = delay
