@@ -84,3 +84,8 @@
 [fullscreen]
     enabled = false
     fullscreen = delay
+
+[urgent]
+    msg_urgency = critical
+    skip_display = false
+    fullscreen = show
