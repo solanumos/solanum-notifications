@@ -1,0 +1,11 @@
+Package: solanum-notifications
+Architecture: all
+Maintainer: Ahmadlolbit <ahmadyassin714@gmail.com>
+Depends: solanum-desktop, dunst
+Section: x11
+Priority: optional
+Homepage: https://github.com/solanumos/solanum-notifications
+Description: Notifications for Solanum
+ dunst in the theme's greys, at the top right: urgent notifications inverted
+ with a hatch and the word, four quiet modes that keep notifications for later,
+ Super+N to close, show again or act on them, and rules of your own on top.

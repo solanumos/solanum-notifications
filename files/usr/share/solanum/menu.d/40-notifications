@@ -1,0 +1,1 @@
+Toggle	Do not disturb	dunstctl rule do-not-disturb toggle
