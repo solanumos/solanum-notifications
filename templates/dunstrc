@@ -25,7 +25,7 @@
     format = "<b>%s</b>\n%b"
     alignment = left
     vertical_alignment = center
-    show_age_threshold = 60
+    show_age_threshold = -1
     ellipsize = middle
     stack_duplicates = true
     hide_duplicate_count = false
