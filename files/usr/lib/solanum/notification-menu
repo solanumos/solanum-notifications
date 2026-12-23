@@ -1,23 +1,58 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+closing() {
+  local body="$1" at depth=0
+  for ((at = ${#body} - 1; at > 0; at--)); do
+    [[ ${body:at:1} != ")" ]] || depth=$((depth + 1))
+    [[ ${body:at:1} != "(" ]] || depth=$((depth - 1))
+    if ((depth == 0)) && [[ ${body:at-1:2} == " (" ]]; then
+      printf '%s' "${body:at-1}"
+      return
+    fi
+  done
+  [[ $body != *" ("* ]] || printf ' (%s' "${body#*" ("}"
+}
+
+common() {
+  local shared="$1" body
+  for body in "$@"; do
+    while [[ $body != *"$shared" ]]; do
+      shared="${shared:1}"
+    done
+  done
+  [[ $shared != *" ("* ]] || printf ' (%s' "${shared#*" ("}"
+}
+
 mapfile -t rows
-labels=()
-first=""
-several=""
+ids=()
+bodies=()
+declare -A of
 for row in "${rows[@]}"; do
-  of="${row##*\[}"
-  [[ $row != "#"* ]] || first="${first:-${of%%,*}}"
-  [[ $row != "#"* || ${of%%,*} == "$first" ]] || several=yes
-done
-for row in "${rows[@]}"; do
-  label="$row"
+  id="" body="$row"
   if [[ $row == "#"*" ("*") ["*"]" ]]; then
-    label="${row#"#"}"
-    title="${label#*" ("}"
-    label="${label%%" ("*}"
+    id="${row##*" ["}"
+    body="${row#"#"}"
+    body="${body%" [$id"}"
+    of[$id]=$((${of[$id]:-0} + 1))
+  fi
+  ids+=("$id")
+  bodies+=("$body")
+done
+labels=()
+for at in "${!rows[@]}"; do
+  id="${ids[at]}" label="${bodies[at]}"
+  if [[ -n $id ]]; then
+    same=()
+    for other in "${!rows[@]}"; do
+      [[ ${ids[other]} != "$id" ]] || same+=("${bodies[other]}")
+    done
+    end="$(common "${same[@]}")"
+    ((${#same[@]} > 1)) && [[ -n $end ]] || end="$(closing "$label")"
+    label="${label%"$end"}"
     [[ -n ${label// /} ]] || label=Open
-    [[ -z $several ]] || label+=", ${title%") ["*}"
+    title="${end#" ("}"
+    ((${#of[@]} < 2)) || label+=", ${title%")"}"
   fi
   labels+=("$label")
 done
