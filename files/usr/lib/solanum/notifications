@@ -44,6 +44,13 @@ files=("$config")
 for file in "$HOME"/.config/solanum/notifications/*.conf; do
   [[ ! -f $file ]] || files+=("$file")
 done
+seconds="$(awk '/^ *\[/ { normal = /\[urgency_normal\]/ } normal && /^ *timeout *= *[0-9]+ *$/ { chosen = $NF } END { print chosen }' "${files[@]}")"
+if ((${#files[@]} > 1)) && [[ -n $seconds ]]; then
+  long="$folder/long.conf"
+  mkdir -p "$folder"
+  printf '[long]\n    body = ".{140}"\n    msg_urgency = normal\n    timeout = %d\n' $((seconds + (seconds < 10 ? seconds : 10))) >"$long"
+  files+=("$long")
+fi
 if [[ ${1:-} == reload ]]; then
   quiet="$(dunstctl rules --json 2>/dev/null | jq -r '.data[0][] | select(.enabled.data and (.name.data | IN("do-not-disturb", "focus", "sharing", "fullscreen"))) | .name.data')" || quiet=""
   dunstctl reload "${files[@]}"

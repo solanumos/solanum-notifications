@@ -69,6 +69,11 @@
     timeout = 0
     format = "<span font_desc='{{ display }} {{ display-size_pt }}'>╱╱ URGENT</span>\n<b>%s</b>\n%b"
 
+[long]
+    body = ".{140}"
+    msg_urgency = normal
+    timeout = 10
+
 [nameless]
     appname = "^(notify-send)?$"
     msg_urgency = normal
