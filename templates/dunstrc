@@ -22,7 +22,7 @@
     corner_radius = 0
     font = {{ body }} {{ body-size_pt }}
     markup = full
-    format = "<b>%s</b>\n%b"
+    format = "<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
     alignment = left
     vertical_alignment = center
     show_age_threshold = -1
@@ -47,15 +47,16 @@
     enable_posix_regex = true
 
 [urgency_low]
-    background = "{{ raise }}"
+    format = "%s\n%b"
+    background = "{{ bg }}"
     foreground = "{{ fg-2 }}"
     frame_color = "{{ line }}"
     highlight = "{{ fg-2 }}"
     timeout = 5
 
 [urgency_normal]
-    background = "{{ raise }}"
-    foreground = "{{ fg }}"
+    background = "{{ bg }}"
+    foreground = "{{ fg-2 }}"
     frame_color = "{{ fg }}"
     highlight = "{{ fg }}"
     timeout = 5
