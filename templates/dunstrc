@@ -74,6 +74,11 @@
     msg_urgency = normal
     format = "<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
 
+[picture]
+    category = "^picture$"
+    min_icon_size = 90
+    max_icon_size = 144
+
 [focus]
     enabled = false
     skip_display = true
