@@ -1,7 +1,7 @@
 [global]
     follow = mouse
     width = 380
-    height = (0, 160)
+    height = (0, 176)
     origin = top-right
     offset = (10, 10)
     notification_limit = 5
@@ -22,7 +22,7 @@
     corner_radius = 0
     font = {{ body }} {{ body-size_pt }}
     markup = full
-    format = "<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
+    format = "<span font_desc='{{ display }} {{ display-size_pt }}' foreground='{{ fg-2 }}' text_transform='uppercase' letter_spacing='768'>%a</span>\n<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
     alignment = left
     vertical_alignment = center
     show_age_threshold = -1
@@ -47,7 +47,7 @@
     enable_posix_regex = true
 
 [urgency_low]
-    format = "%s\n%b"
+    format = "<span font_desc='{{ display }} {{ display-size_pt }}' foreground='{{ fg-2 }}' text_transform='uppercase' letter_spacing='768'>%a</span>\n%s\n%b"
     background = "{{ bg }}"
     foreground = "{{ fg-2 }}"
     frame_color = "{{ line }}"
@@ -68,6 +68,11 @@
     highlight = "{{ bg }}"
     timeout = 0
     format = "<span font_desc='{{ display }} {{ display-size_pt }}'>╱╱ URGENT</span>\n<b>%s</b>\n%b"
+
+[nameless]
+    appname = "^(notify-send)?$"
+    msg_urgency = normal
+    format = "<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
 
 [focus]
     enabled = false
