@@ -3,8 +3,8 @@
     width = 380
     height = (0, 176)
     origin = top-right
-    offset = (10, 10)
-    notification_limit = 5
+    offset = (24, 24)
+    notification_limit = 4
     indicate_hidden = yes
     progress_bar_height = 8
     progress_bar_frame_width = 1
@@ -12,13 +12,13 @@
     progress_bar_max_width = 344
     progress_bar_horizontal_alignment = left
     progress_bar_corner_radius = 0
-    separator_height = 2
-    separator_color = frame
+    separator_height = 1
+    separator_color = "{{ line }}"
     padding = 12
     horizontal_padding = 16
     text_icon_padding = 16
     frame_width = 2
-    gap_size = 10
+    gap_size = 0
     corner_radius = 0
     font = {{ body }} {{ body-size_pt }}
     markup = full
