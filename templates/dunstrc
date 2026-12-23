@@ -100,6 +100,10 @@
     enabled = false
     skip_display = true
 
+[bedtime]
+    category = "^bedtime$"
+    skip_display = false
+
 [fullscreen]
     enabled = false
     fullscreen = delay
