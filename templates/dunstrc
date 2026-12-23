@@ -26,7 +26,7 @@
     alignment = left
     vertical_alignment = center
     show_age_threshold = -1
-    ellipsize = middle
+    ellipsize = end
     stack_duplicates = true
     hide_duplicate_count = false
     show_indicators = no
