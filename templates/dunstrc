@@ -37,7 +37,7 @@
     max_icon_size = 48
     sticky_history = yes
     history_length = 100
-    dmenu = /usr/lib/solanum/pick action
+    dmenu = /usr/lib/solanum/notification-menu
     browser = /usr/bin/xdg-open
     always_run_script = false
     layer = overlay
