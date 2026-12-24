@@ -44,7 +44,18 @@ files=("$config")
 for file in "$HOME"/.config/solanum/notifications/*.conf; do
   [[ ! -f $file ]] || files+=("$file")
 done
-seconds="$(awk '/^ *\[/ { normal = /\[urgency_normal\]/ } normal && /^ *timeout *= *[0-9]+ *$/ { chosen = $NF } END { print chosen }' "${files[@]}")"
+seconds="$(awk '
+  BEGIN { unit["ms"] = 0.001; unit[""] = unit["s"] = 1; unit["m"] = 60; unit["h"] = 3600; unit["d"] = 86400 }
+  /^ *\[/ { normal = /\[urgency_normal\]/ }
+  normal && /^ *timeout *= *[0-9]+ *(ms|s|m|h|d)? *$/ {
+    sub(/^[^=]*= */, "")
+    name = $0
+    gsub(/[0-9 ]/, "", name)
+    chosen = int($0 * unit[name] + 0.999)
+    found = 1
+  }
+  END { if (found) print chosen }
+' "${files[@]}")"
 if ((${#files[@]} > 1)) && [[ -n $seconds ]]; then
   long="$folder/long.conf"
   mkdir -p "$folder"
