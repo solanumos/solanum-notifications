@@ -1,11 +1,56 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-config="$(/usr/lib/solanum/config notifications dunstrc)"
+folder="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/solanum"
+
+sized() {
+  local factor file="$folder/dunstrc"
+  factor="$(gsettings get org.gnome.desktop.interface text-scaling-factor 2>/dev/null)" || factor=1.0
+  if [[ ! $factor =~ ^[0-9]+(\.[0-9]+)?$ || $factor =~ ^1(\.0+)?$ ]]; then
+    printf '%s\n' "$1"
+    return
+  fi
+  mkdir -p "$folder"
+  LC_ALL=C awk -v factor="$factor" '
+    function grown(text, times,  size) {
+      size = text
+      sub(/^.* /, "", size)
+      return substr(text, 1, length(text) - length(size)) size * times
+    }
+    BEGIN { wide = factor > 1.5 ? 1.5 : factor }
+    /^ *font = .* [0-9.]+$/ { $0 = grown($0, factor) }
+    /^ *width = [0-9]+$/ { $0 = grown($0, wide) }
+    /^ *progress_bar_(min|max)_width = [0-9]+$/ {
+      size = $NF
+      sub(/[0-9]+$/, "")
+      $0 = $0 int((size + 36) * wide - 36)
+    }
+    /^ *height = \(0, [0-9]+\)$/ { $0 = "    height = (0, " int(substr($NF, 1, length($NF) - 1) * factor) ")" }
+    {
+      line = ""
+      while (match($0, /font_desc=.[^\047]* [0-9.]+\047/)) {
+        line = line substr($0, 1, RSTART - 1) grown(substr($0, RSTART, RLENGTH - 1), factor) "\047"
+        $0 = substr($0, RSTART + RLENGTH)
+      }
+      print line $0
+    }
+  ' "$1" >"$file.new"
+  mv "$file.new" "$file"
+  printf '%s\n' "$file"
+}
+
+config="$(sized "$(/usr/lib/solanum/config notifications dunstrc)")"
 files=("$config")
 for file in "$HOME"/.config/solanum/notifications/*.conf; do
   [[ ! -f $file ]] || files+=("$file")
 done
+seconds="$(awk '/^ *\[/ { normal = /\[urgency_normal\]/ } normal && /^ *timeout *= *[0-9]+ *$/ { chosen = $NF } END { print chosen }' "${files[@]}")"
+if ((${#files[@]} > 1)) && [[ -n $seconds ]]; then
+  long="$folder/long.conf"
+  mkdir -p "$folder"
+  printf '[long]\n    body = ".{140}"\n    msg_urgency = normal\n    timeout = %d\n' $((seconds + (seconds < 10 ? seconds : 10))) >"$long"
+  files+=("$long")
+fi
 if [[ ${1:-} == reload ]]; then
   quiet="$(dunstctl rules --json 2>/dev/null | jq -r '.data[0][] | select(.enabled.data and (.name.data | IN("do-not-disturb", "focus", "sharing", "fullscreen"))) | .name.data')" || quiet=""
   dunstctl reload "${files[@]}"

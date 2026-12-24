@@ -1,29 +1,32 @@
 [global]
     follow = mouse
     width = 380
-    height = (0, 160)
+    height = (0, 176)
     origin = top-right
-    offset = (12, 12)
-    notification_limit = 5
+    offset = (24, 24)
+    notification_limit = 4
     indicate_hidden = yes
     progress_bar_height = 8
-    progress_bar_frame_width = 0
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 344
+    progress_bar_max_width = 344
+    progress_bar_horizontal_alignment = left
     progress_bar_corner_radius = 0
-    separator_height = 2
-    separator_color = frame
+    separator_height = 1
+    separator_color = "{{ line }}"
     padding = 12
     horizontal_padding = 16
-    text_icon_padding = 12
+    text_icon_padding = 16
     frame_width = 2
-    gap_size = 12
+    gap_size = 0
     corner_radius = 0
     font = {{ body }} {{ body-size_pt }}
     markup = full
-    format = "<b>%s</b>\n%b"
+    format = "<span font_desc='{{ display }} {{ display-size_pt }}' foreground='{{ fg-2 }}' text_transform='uppercase' letter_spacing='768'>%a</span>\n<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
     alignment = left
     vertical_alignment = center
-    show_age_threshold = 60
-    ellipsize = middle
+    show_age_threshold = -1
+    ellipsize = end
     stack_duplicates = true
     hide_duplicate_count = false
     show_indicators = no
@@ -34,7 +37,7 @@
     max_icon_size = 48
     sticky_history = yes
     history_length = 100
-    dmenu = /usr/lib/solanum/pick action
+    dmenu = /usr/lib/solanum/notification-menu
     browser = /usr/bin/xdg-open
     always_run_script = false
     layer = overlay
@@ -44,15 +47,16 @@
     enable_posix_regex = true
 
 [urgency_low]
-    background = "{{ raise }}"
+    format = "<span font_desc='{{ display }} {{ display-size_pt }}' foreground='{{ fg-2 }}' text_transform='uppercase' letter_spacing='768'>%a</span>\n%s\n%b"
+    background = "{{ bg }}"
     foreground = "{{ fg-2 }}"
     frame_color = "{{ line }}"
     highlight = "{{ fg-2 }}"
     timeout = 5
 
 [urgency_normal]
-    background = "{{ raise }}"
-    foreground = "{{ fg }}"
+    background = "{{ bg }}"
+    foreground = "{{ fg-2 }}"
     frame_color = "{{ fg }}"
     highlight = "{{ fg }}"
     timeout = 5
@@ -64,6 +68,21 @@
     highlight = "{{ bg }}"
     timeout = 0
     format = "<span font_desc='{{ display }} {{ display-size_pt }}'>╱╱ URGENT</span>\n<b>%s</b>\n%b"
+
+[long]
+    body = ".{140}"
+    msg_urgency = normal
+    timeout = 10
+
+[nameless]
+    appname = "^(notify-send)?$"
+    msg_urgency = normal
+    format = "<span weight='600' foreground='{{ fg }}'>%s</span>\n%b"
+
+[picture]
+    category = "^picture$"
+    min_icon_size = 90
+    max_icon_size = 144
 
 [focus]
     enabled = false
@@ -80,6 +99,10 @@
 [sharing]
     enabled = false
     skip_display = true
+
+[bedtime]
+    category = "^bedtime$"
+    skip_display = false
 
 [fullscreen]
     enabled = false
