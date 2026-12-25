@@ -9,8 +9,8 @@ command -v spd-say >/dev/null || exit 0
 app="${DUNST_APP_NAME:-}"
 title="${DUNST_SUMMARY:-}"
 if dunstctl history 2>/dev/null |
-  jq -e --arg id "${DUNST_ID:-}" --arg title "$title" --arg body "${DUNST_BODY:-}" \
-    'any(.data[0][]; (.id.data | tostring) == $id and .summary.data == $title and .body.data == $body)' >/dev/null; then
+  jq -e --arg id "${DUNST_ID:-}" --arg came "${DUNST_TIMESTAMP:-}" \
+    'any(.data[0][]; (.id.data | tostring) == $id and (.timestamp.data / 1000 | floor | tostring) == $came)' >/dev/null; then
   exit 0
 fi
 while IFS= read -r dropped; do
