@@ -8,8 +8,8 @@
     indicate_hidden = yes
     progress_bar_height = 8
     progress_bar_frame_width = 1
-    progress_bar_min_width = 344
-    progress_bar_max_width = 344
+    progress_bar_min_width = 350
+    progress_bar_max_width = 350
     progress_bar_horizontal_alignment = left
     progress_bar_corner_radius = 0
     separator_height = 1
