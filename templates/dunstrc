@@ -112,3 +112,6 @@
     msg_urgency = critical
     skip_display = false
     fullscreen = show
+
+[aloud]
+    script = /usr/lib/solanum/notification-aloud

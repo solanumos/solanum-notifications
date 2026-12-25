@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+me="$(id -u)"
+pgrep -xu "$me" orca >/dev/null || exit 0
+! pgrep -xu "$me" 'swaylock|solanum-lock' >/dev/null || exit 0
+command -v spd-say >/dev/null || exit 0
+
+app="${DUNST_APP_NAME:-}"
+title="${DUNST_SUMMARY:-}"
+body="$(sed -e 's/<[^<>]*>//g' -e 's/&lt;/</g' -e 's/&gt;/>/g' -e 's/&quot;/"/g' -e "s/&apos;/'/g" -e 's/&amp;/\&/g' <<<"${DUNST_BODY:-}")"
+
+if [[ ${DUNST_PROGRESS:-} =~ ^[0-9]+$ ]]; then
+  folder="${XDG_RUNTIME_DIR:-/run/user/$me}/solanum"
+  key="${DUNST_ID:-} $title"
+  [[ ! -f $folder/aloud || $(<"$folder/aloud") != "$key" ]] || exit 0
+  mkdir -p "$folder"
+  printf '%s' "$key" >"$folder/aloud"
+fi
+
+said="$title"
+[[ -z $app || $app == notify-send ]] || said="$app: $said"
+[[ -z $body ]] || said+=". $body"
+[[ ${DUNST_URGENCY:-} != CRITICAL ]] || said="Urgent. $said"
+exec spd-say --priority message -- "$said"
