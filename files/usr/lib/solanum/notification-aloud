@@ -8,6 +8,22 @@ command -v spd-say >/dev/null || exit 0
 
 app="${DUNST_APP_NAME:-}"
 title="${DUNST_SUMMARY:-}"
+if dunstctl history 2>/dev/null |
+  jq -e --arg id "${DUNST_ID:-}" --arg title "$title" --arg body "${DUNST_BODY:-}" \
+    'any(.data[0][]; (.id.data | tostring) == $id and .summary.data == $title and .body.data == $body)' >/dev/null; then
+  exit 0
+fi
+while IFS= read -r dropped; do
+  [[ -z $dropped || ! $app =~ $dropped ]] || exit 0
+done < <(
+  cat "$HOME"/.config/solanum/notifications/*.conf 2>/dev/null | awk '
+    function said() { if (ignored) print app; app = ""; ignored = 0 }
+    /^ *\[/ { said() }
+    /^ *appname *=/ { sub(/^[^=]*= */, ""); gsub(/^"|"$/, ""); app = $0 }
+    /^ *history_ignore *= *(true|yes) *$/ { ignored = 1 }
+    END { said() }
+  '
+)
 body="$(sed -e 's/<[^<>]*>//g' -e 's/&lt;/</g' -e 's/&gt;/>/g' -e 's/&quot;/"/g' -e "s/&apos;/'/g" -e 's/&amp;/\&/g' <<<"${DUNST_BODY:-}")"
 
 if [[ ${DUNST_PROGRESS:-} =~ ^[0-9]+$ ]]; then
